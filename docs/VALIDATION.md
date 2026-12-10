@@ -24,4 +24,4 @@ The original local derivative was installed during earlier repair work. That doe
 
 ## Limits
 
-The admission budget and expansion factor are conservative estimates, not measurements of each session's retained heap or a cap on process RSS/native allocations. The guard cannot cover allocations before the model-step hook. Structural/plugin sampling data is heuristic. No test establishes that all OOM causes are eliminated. Diagnostic redaction does not remove every possible sensitive value; raw heap exports can contain secrets and are excluded from the public repository.
+The admission budget and expansion factor are conservative estimates, not measurements of each session's retained heap or a cap on process RSS/native allocations. The guard cannot cover allocations before the model-step hook. Structural/plugin sampling data is heuristic. No test establishes that all OOM causes are eliminated. Diagnostic redaction does not remove every possible sensitive value; raw heap exports can contain secrets and are excluded from the public repository/package.
