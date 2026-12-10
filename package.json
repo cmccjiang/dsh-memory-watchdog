@@ -1,0 +1,47 @@
+{
+  "name": "@cmccjiang/dsh-memory-watchdog",
+  "version": "0.11.1-preview.1",
+  "type": "module",
+  "description": "Preview fork: Windows DSH memory monitoring, real V8 heap accounting, conservative admission and cold-history guards. Automatic restart, crash resume and periodic heap sampling are off by default.",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client/index.js",
+    "./persistence": "./lib/guarded-persistence.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./persistence/locale/*.json": "./locale/*.json",
+    "./persistence/icon": "./icon.svg"
+  },
+  "files": ["lib", "locale", "icon.svg", "cordis.patch.yml", "README.md", "README.en.md", "CHANGELOG.md", "LICENSE", "NOTICE.md", "docs"],
+  "engines": { "node": ">=24.0.0", "dsh": "0.2.2-rc.3" },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "~3.19.0",
+    "@deepseek-ai/dsh-session-persistence": "0.2.2-rc.3",
+    "@deepseek-ai/dsh-session-persistence-jsonl": "0.2.2-rc.3"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": { "platforms": ["win32"], "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-renderer", "@deepseek-ai/dsh-client-ui-settings-plugins", "@deepseek-ai/dsh-client-locale"]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-release.mjs",
+    "test:installed": "node scripts/run-installed-tests.mjs",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "keywords": ["dsh", "deepseek-harness", "memory", "watchdog", "heap", "windows", "preview"],
+  "license": "MIT",
+  "author": "elegant01 and dsh-memory-watchdog contributors",
+  "contributors": ["cmccjiang"],
+  "repository": { "type": "git", "url": "git+https://github.com/cmccjiang/dsh-memory-watchdog.git" },
+  "homepage": "https://github.com/cmccjiang/dsh-memory-watchdog#readme",
+  "bugs": { "url": "https://github.com/cmccjiang/dsh-memory-watchdog/issues" }
+}
