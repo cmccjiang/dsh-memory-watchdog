@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH memory guard (cmccjiang preview)",
+    "description": "MIT maintenance fork. Automatically monitors the Host's real V8 heap and Windows commit memory, backs off heavy diagnostics and waits before new model steps under pressure. Cold history defaults to 64 MiB and stays intact. Periodic heap sampling, automatic restart and crash resume are off. Settings/status: Settings → Plugins. Windows x64 / DSH 0.2.2-rc.3 only."
+  }
+}
