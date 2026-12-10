@@ -1,0 +1,16 @@
+# Dependencies and private runtime output
+node_modules/
+artifacts/
+coverage/
+*.tgz
+*.zip
+*.log
+*.stdout
+*.stderr
+*.heapprofile
+*.heapsnapshot
+*.dmp
+.env
+.env.*
+.DS_Store
+Thumbs.db

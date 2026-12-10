@@ -1,0 +1,38 @@
+# Host heap accounting and guarded loading for materialized JSONL sessions.
+# Large history remains intact on disk; its physical size is checked before the
+# official backend can open/decode it. Query memo/concurrency use their minimums.
+- id: session-persistence-jsonl
+  name: '@deepseek-ai/dsh-session-persistence-jsonl'
+  disabled: true
+- id: session-query-sqlite
+  name: '@deepseek-ai/dsh-session-query-sqlite'
+  config:
+    path: ':memory:'
+    openAt: never
+    persistedReadConcurrency: 1
+    preparedSessionCacheSize: 1
+- insert:
+    - id: memory-guarded-session-persistence
+      name: '@cmccjiang/dsh-memory-watchdog/persistence'
+      config:
+        root: !!js dshHomePath('sessions')
+        coldLogMaxMb: 64
+        hostHeapBudgetMb: 1024
+        coldLogExpansionFactor: 6
+        coldLoadReserveMb: 128
+    - id: memory-watchdog
+      name: '@cmccjiang/dsh-memory-watchdog'
+      config:
+        hostHeapGuard: true
+        hostHeapBudgetMb: 1024
+        pluginMemory: true
+        pluginSampling: false
+        pluginSampleMinutes: 30
+        pluginSampleSeconds: 5
+        pressureBackoff: true
+        autoRestart: false
+        resumeAfterCrash: false
+        warningPct: 80
+        criticalPct: 90
+        criticalAvailMb: 2048
+        confirmSamples: 3
