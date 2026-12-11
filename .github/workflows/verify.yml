@@ -1,0 +1,25 @@
+name: Verify memory guard preview
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  node-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check metadata and JavaScript syntax
+        run: node scripts/check-release.mjs
+      - name: Run synthetic tests (installed-runtime cases report skips)
+        run: node --test tests/*.test.js
+      - name: Verify install package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force artifacts | Out-Null
+          npm pack --ignore-scripts --json --pack-destination artifacts | Set-Content -Encoding utf8 artifacts/pack-result.json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node scripts/verify-package.mjs artifacts/pack-result.json
