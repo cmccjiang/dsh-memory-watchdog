@@ -25,7 +25,7 @@
       "versions": [
         {
           "version": "0.11.1-preview.1",
-          "publishTimestamp": 1796954645,
+          "publishTimestamp": 1796955908,
           "engines": { "dsh": "0.2.2-rc.3" },
           "source": {
             "type": "git",
